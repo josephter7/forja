@@ -1,7 +1,7 @@
 {
-  "name": "Forja del héroe",
+  "name": "Forja",
   "short_name": "Forja",
-  "description": "Tracker de gimnasio y alimentación en forma de juego de rol.",
+  "description": "Entrenamiento, comida y progreso.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
