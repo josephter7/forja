@@ -1,9 +1,9 @@
 // Modo sin conexión. Al cambiar cualquier archivo de la app, sube el número de CACHE
 // para que los teléfonos descarguen la versión nueva.
-const CACHE = 'forja-v9';
+const CACHE = 'forja-v15';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/styles.css',
-  'js/util.js', 'js/data.js', 'js/store.js', 'js/foods.js', 'js/live.js', 'js/today.js', 'js/kitchen.js', 'js/progress.js', 'js/settings.js', 'js/app.js',
+  'js/util.js', 'js/data.js', 'js/store.js', 'js/foods.js', 'js/moves.js', 'js/live.js', 'js/today.js', 'js/kitchen.js', 'js/progress.js', 'js/settings.js', 'js/app.js',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'fonts/inter-latin-400-normal.woff2', 'fonts/inter-latin-500-normal.woff2', 'fonts/inter-latin-600-normal.woff2', 'fonts/inter-latin-700-normal.woff2',
   'fonts/barlow-condensed-latin-500-normal.woff2', 'fonts/barlow-condensed-latin-600-normal.woff2', 'fonts/barlow-condensed-latin-700-normal.woff2'

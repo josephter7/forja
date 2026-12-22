@@ -19,9 +19,9 @@
 <main>
 <section class="view" id="v-hoy"></section>
 <section class="view" id="v-cocina" hidden>
-<div class="vh"><div><h2>Cocina</h2><p>Elige el menú de la semana y la lista del súper se arma sola.</p></div></div>
+<div class="vh"><h2>Cocina</h2></div>
 <div class="wnav"><button class="ib" id="kPrev" aria-label="Semana anterior"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b id="kWeek"></b><button class="ib" id="kNext" aria-label="Semana siguiente"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
-<div class="card" id="kPlan"></div>
+<div id="kPlan"></div>
 <div class="card" id="kList"></div>
 </section>
 <section class="view" id="v-progreso" hidden></section>
@@ -35,12 +35,14 @@
 <button class="tb" role="tab" data-tab="ajustes" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
 </div></nav>
 <div class="ov" id="live" hidden><div class="ovi" id="liveIn" role="dialog" aria-modal="true" aria-label="Entrenamiento en vivo"></div></div>
+<div class="sheet" id="sheet" hidden><div class="shin" id="sheetIn" role="dialog" aria-modal="true" aria-labelledby="shT"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <!-- El orden importa: cada archivo usa lo que definen los anteriores. -->
 <script src="js/util.js"></script>
 <script src="js/data.js"></script>
 <script src="js/store.js"></script>
 <script src="js/foods.js"></script>
+<script src="js/moves.js"></script>
 <script src="js/live.js"></script>
 <script src="js/today.js"></script>
 <script src="js/kitchen.js"></script>

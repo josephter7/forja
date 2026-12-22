@@ -10,6 +10,8 @@ const W={
 };
 
 const EXN={};for(const k in W)W[k].ex.forEach(e=>{EXN[e[0]]=e[1];EXN[e[0]+'~alt']=e[2]});
+// Ejercicios sin peso, y ejercicios asistidos (ahí los kilos son ayuda: progresar es bajarlos).
+const NOKG=new Set(['rod','rod~alt','pal~alt','rext~alt']),ASIST=new Set(['jal~alt','pcer~alt']);
 const DN=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 const MN=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 

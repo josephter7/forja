@@ -11,6 +11,8 @@ const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
 const nice=s=>{const d=parse(s);return d.getDate()+' '+MN[d.getMonth()]};
 const fmt=n=>(Math.round(n*10)/10).toLocaleString('es-VE');
 const r0=n=>Math.round(n).toLocaleString('es-VE');
+// Número para mostrar en un campo, con coma decimal.
+const dec=n=>String(Number(n)).replace('.',',');
 const num=v=>parseFloat(String(v).replace(',','.'));
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p||12)}catch(e){}};
 const IC={l:'<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'};

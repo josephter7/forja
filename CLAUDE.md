@@ -12,12 +12,13 @@ El usuario habla español: la interfaz, los textos y los comentarios del código
   2. `js/data.js`: la rutina (`W`), la progresión de 9 semanas (`plan`, `progWeek`) y los nombres de ejercicios.
   3. `js/store.js`: los datos (`days`, `cfg`) y su guardado en `localStorage`. Al principio del archivo está descrito el formato.
   4. `js/foods.js`: alimentos, recetas y metas de calorías y macros de la cocina.
-  5. `js/live.js`: modo de entrenamiento en vivo (serie por serie, cronómetro de descanso).
-  6. `js/today.js`: pestaña Hoy.
-  7. `js/kitchen.js`: pestaña Cocina (menú semanal, lista del súper, qué cocinar).
-  8. `js/progress.js`: pestaña Progreso (gráficas SVG hechas a mano y récords).
-  9. `js/settings.js`: pestaña Ajustes (inicio del plan, descansos, respaldo).
-  10. `js/app.js`: pestañas y arranque.
+  5. `js/moves.js`: ficha de cada ejercicio (dibujo SVG hecho con poses, claves de técnica y últimas marcas).
+  6. `js/live.js`: modo de entrenamiento en vivo (serie por serie, cronómetro de descanso).
+  7. `js/today.js`: pestaña Hoy.
+  8. `js/kitchen.js`: pestaña Cocina (menú semanal, lista del súper, qué cocinar).
+  9. `js/progress.js`: pestaña Progreso (gráficas SVG hechas a mano y récords).
+  10. `js/settings.js`: pestaña Ajustes (inicio del plan, descansos, respaldo).
+  11. `js/app.js`: pestañas y arranque.
 - `css/styles.css`: todos los estilos. La paleta está en `:root`. Las tipografías (Inter y Barlow Condensed) están en `fonts/` para que funcionen sin internet.
 - `sw.js`: el modo sin conexión. Va primero a la red y usa la copia guardada si no hay internet.
 

@@ -1,7 +1,7 @@
 // Arranque: pestañas, enlaces internos y registro del modo sin conexión.
 let TAB='hoy';
-function tab(t,quiet){if(!$('v-'+t))t='hoy';TAB=t;document.querySelectorAll('.view').forEach(v=>{const on=v.id==='v-'+t;if(on&&v.hidden){v.hidden=false;v.style.animation='none';void v.offsetWidth;v.style.animation=''}else v.hidden=!on});
-document.querySelectorAll('.tb').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));if(t==='progreso')renderProgress();if(!quiet){try{history.replaceState(null,'','#'+t)}catch(e){}scrollTo(0,0)}}
+function tab(t,quiet){if(!$('v-'+t))t='hoy';const from=TAB;TAB=t;document.querySelectorAll('.view').forEach(v=>{const on=v.id==='v-'+t;if(on&&v.hidden){v.hidden=false;v.style.animation='none';void v.offsetWidth;v.style.animation=''}else v.hidden=!on});
+document.querySelectorAll('.tb').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));if(t==='progreso')renderProgress();if(t==='cocina')placeRails();if(t==='hoy'&&from!=='hoy')keepOpen(renderToday);if(!quiet){try{history.replaceState(null,'','#'+t)}catch(e){}scrollTo(0,0)}}
 document.querySelector('.tabs').addEventListener('click',ev=>{const b=ev.target.closest('.tb');if(b){buzz(8);tab(b.dataset.tab)}});
 document.addEventListener('click',ev=>{const g=ev.target.closest('[data-go]');if(g){ev.preventDefault();tab(g.dataset.go)}});
 function renderAll(){renderToday();renderKitchen();renderProgress();renderSettings()}

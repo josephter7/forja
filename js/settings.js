@@ -1,10 +1,10 @@
 // Pestaña Ajustes: fecha de inicio del plan, descansos, respaldo y restauración.
-function renderSettings(){$('v-ajustes').innerHTML='<div class="vh"><div><h2>Ajustes</h2><p>Todo se guarda en este dispositivo.</p></div></div>'+
-'<div class="card"><label class="lbl" for="startIn">Inicio del plan (lunes de la semana 1)</label><input class="inp" type="date" id="startIn" style="margin-top:8px" value="'+startDate()+'"><p class="sub">Si eliges otro día, se usa el lunes de esa semana. Cambiarlo no borra nada.</p></div>'+
-'<div class="card"><span class="lbl">Descanso en el modo en vivo</span><p class="sub" style="margin-top:8px">Entre vueltas del circuito</p><div class="seg" style="margin-top:6px">'+[60,90,120,150].map(v=>'<button data-rest="'+v+'" aria-pressed="'+((cfg.rest>0?cfg.rest:90)===v)+'">'+v+' s</button>').join('')+'</div>'+
-'<p class="sub" style="margin-top:12px">Al cambiar de ejercicio dentro de la vuelta</p><div class="seg" style="margin-top:6px">'+[0,15,30,45].map(v=>'<button data-trs="'+v+'" aria-pressed="'+((cfg.trs>=0?cfg.trs:15)===v)+'">'+v+' s</button>').join('')+'</div></div>'+
-'<div class="card"><span class="lbl">Respaldo</span><p class="sub">Copia tus datos para guardarlos o pasarlos a otro dispositivo.</p><button class="btn ghost sm" id="copyBk" style="margin-top:10px">Copiar respaldo</button>'+
-'<label class="sub" for="impTxt" style="display:block;margin-top:16px">Restaurar: pega aquí el texto copiado</label><textarea class="inp" id="impTxt" rows="3" style="margin-top:6px"></textarea><button class="btn ghost sm" id="impBtn" style="margin-top:8px">Restaurar</button></div>'}
+function renderSettings(){const seg=(at,vs,cur)=>'<div class="seg">'+vs.map(v=>'<button data-'+at+'="'+v+'" aria-pressed="'+(cur===v)+'">'+v+' s</button>').join('')+'</div>';
+$('v-ajustes').innerHTML='<div class="vh"><h2>Ajustes</h2></div>'+
+'<div class="card"><h3><label for="startIn">Inicio del plan</label></h3><p class="sub">Lunes de la semana 1. Cambiarlo no borra nada.</p><input class="inp" type="date" id="startIn" value="'+startDate()+'"></div>'+
+'<div class="card"><h3>Descansos</h3><p class="sub">Entre vueltas</p>'+seg('rest',[60,90,120,150],restT())+'<p class="sub">Entre ejercicios</p>'+seg('trs',[0,15,30,45],trsT())+'</div>'+
+'<div class="card"><h3>Respaldo</h3><p class="sub">Tus datos solo están en este dispositivo.</p><button class="btn full" id="copyBk">Copiar respaldo</button>'+
+'<textarea class="inp" id="impTxt" rows="3" placeholder="Pega aquí un respaldo" aria-label="Respaldo para restaurar"></textarea><button class="btn ghost full" id="impBtn">Restaurar</button></div>'}
 let armed=0;
 $('v-ajustes').addEventListener('change',ev=>{if(ev.target.id==='startIn'&&ev.target.value){cfg.start=monday(ev.target.value);saveCfg();renderAll();toast('La semana 1 empieza el '+nice(cfg.start))}});
 $('v-ajustes').addEventListener('click',async ev=>{const t=ev.target.closest('button');if(!t)return;
