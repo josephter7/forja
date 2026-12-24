@@ -4,13 +4,14 @@ const toMin=h=>Number(h.slice(0,2))*60+Number(h.slice(3));
 const hTxt=h=>h.replace(/^0/,'');
 const recOf=(s,sl)=>{const w=(cfg.menu||{})[monday(s)];return w&&REC[w.d[(parse(s).getDay()+6)%7][sl]]||null};
 
-// Lo que tiene hora en el día, en orden. k: 'm0'…'m3' comidas, 'm4' snack (sin hora), 'train', 'prep' o 'shop'.
+// Lo que tiene hora en el día, en orden. k: 'm0'…'m3' comidas, 'm4' snack (sin hora), 'train', 'prep', 'shop' o 'next' (dejar listo el día siguiente).
 // on: cumplido; x: comió otra cosa.
 function dayItems(s){const d=days[s]||{},q=d.q||{},dow=parse(s).getDay(),pr=q.prot||[],o=d.otro||[];
 const a=[0,1,2,3].map(i=>{const r=recOf(s,i);return{k:'m'+i,h:mealH(i),n:KSLOT[i],r,t:r?r.n:KSLOT[i],sub:r?KSLOT[i]:'Sin elegir',on:!!pr[i],x:!pr[i]&&!!o[i]}});
 if(isTrain(s))a.push({k:'train',h:gymH(),n:'Entrenamiento',t:W[dow].n,sub:'Entrenamiento',on:!!q.train});
 if(dow===4)a.push({k:'prep',h:gymH(),n:'Cocina',t:'Cocinar la segunda tanda',sub:'Comidas de jueves a domingo',on:!!q.prep});
 if(dow===0)a.push({k:'shop',h:gymH(),n:'Cocina',t:'Compras y primera tanda',sub:'Comidas de lunes a miércoles',on:!!q.shop});
+a.push({k:'next',h:nextH(),n:s===today()?'Para mañana':'Día siguiente',t:'Dejar listo el '+DN[(dow+1)%7].toLowerCase(),sub:s===today()?'Para mañana':'Día siguiente',on:!!q.next});
 a.sort((x,y)=>x.h.localeCompare(y.h));
 const sn=recOf(s,4);if(sn)a.push({k:'m4',h:'',n:'Snack',r:sn,t:sn.n,sub:'Snack',on:!!q.snack});
 return a}
@@ -19,11 +20,23 @@ const planN=s=>{const a=dayItems(s).filter(x=>x.h);return{n:a.filter(x=>x.on).le
 const habN=s=>{const d=days[s]||{},q=d.q||{},a=[q.sleep,q.steps,d.w>0];if(parse(s).getDay()===0)a.push(q.review);return{n:a.filter(Boolean).length,t:a.length}};
 function dayStats(s){const a=planN(s),b=habN(s);return{n:a.n+b.n,t:a.t+b.t}}
 
+// Tareas para dejar listo el día siguiente a s: [clave, qué hacer, detalle]. Salen del menú y de lo que toque ese día.
+// Si la segunda tanda se cocina ese mismo día más tarde, lo que se come antes hay que cocinarlo la noche anterior.
+function nextTasks(s){const n=addD(s,1),dow=parse(n).getDay(),a=[],raw=i=>dow===4&&mealH(i)<gymH();
+[0,1,2].forEach(i=>{const r=recOf(n,i);if(!r)return;const k='m'+i+':'+r.id;
+if(i===1)a.push([k,raw(1)?'Cocina el almuerzo':'Sirve el almuerzo en un envase',r.it.map(ingTxt).join(', ')]);
+else a.push([k,r.id==='d4'&&raw(0)?'Forma las arepas y cocina el pollo':NIGHT[r.id],KSLOT[i]+' · '+r.n])});
+if(dow===4)a.push(['thaw','Pasa a la nevera lo congelado','Para cocinar la segunda tanda']);
+if(dow===0)a.push(['home','Mira qué tienes en casa','Para no comprarlo de nuevo']);
+if(isTrain(n))a.push(['bag','Deja lista la ropa de entrenar',W[dow].n+' · '+hTxt(gymH())]);
+return a}
+
 // Lo que toca: lo último que ya empezó (o empieza en media hora); si está resuelto, lo siguiente pendiente.
 function current(){const a=dayItems(today()).filter(x=>x.h),lv=lvLoad(),m=nowMin()+30;
 if(lv&&lv.s===today()&&lv.ph!=='sum'){const t=a.find(x=>x.k==='train'&&!x.on);if(t)return t}
-let i=-1;a.forEach((x,n)=>{if(toMin(x.h)<=m)i=n});
-return a.slice(Math.max(0,i)).find(x=>!x.on&&!x.x)||null}
+// Dejar listo el día siguiente no se adelanta, para no tapar la cena; y la cena sin marcar vuelve al final.
+let i=-1;a.forEach((x,n)=>{if(toMin(x.h)<=(x.k==='next'?m-30:m))i=n});
+const p=x=>!x.on&&!x.x;return a.slice(Math.max(0,i)).find(p)||a.find(x=>x.k==='m3'&&p(x))||null}
 
 const check=(k,t,on,dis,sub)=>'<button class="mrow" data-q="'+k+'" aria-pressed="'+!!on+'"'+(dis?' disabled':'')+'><span class="chk">'+IC.ok+'</span><span class="mt">'+t+(sub?'<small>'+sub+'</small>':'')+'</span></button>';
 
@@ -42,6 +55,10 @@ const undo='<div class="row"><span class="done'+(it.x?' alt':'')+'">'+IC.ok+(it.
 const ok='<button class="btn full lvbig" data-mark="'+it.k+'"'+(fut?' disabled':'')+'>'+(fut?'Disponible ese día':'Hecho')+'</button>';
 let h='<div class="card train">'+when+'<h3>'+esc(it.t)+'</h3>';
 if(it.k==='prep'||it.k==='shop')return h+'<p class="sub">'+it.sub+'</p><div class="acts">'+(it.on?undo:ok)+'<button class="btn ghost full" data-klist="'+it.k+'">'+(it.k==='prep'?'Ver qué cocinar':'Ver la lista del súper')+'</button></div></div>';
+if(it.k==='next'){const n=addD(view,1),m=monday(n),see='<button class="btn ghost full" data-day="'+n+'">Ver '+(view===today()?'mañana':'ese día')+'</button>';
+if(it.on)return h+'<div class="acts">'+undo+see+'</div></div>';
+if(!dayFull(m,(parse(n).getDay()+6)%7))return h+'<p class="sub">Primero elige qué vas a comer.</p><div class="acts"><button class="btn full lvbig" data-fill="'+m+'">Armar el menú de la semana</button>'+see+'</div></div>';
+return h+'<div class="tasks">'+nextTasks(view).map(([k,t,sub])=>'<button class="mrow" data-lk="'+k+'" aria-pressed="'+!!(d.listo||{})[k]+'"'+(fut?' disabled':'')+'><span class="chk">'+IC.ok+'</span><span class="mt">'+t+'<small>'+esc(sub)+'</small></span></button>').join('')+'</div><div class="acts">'+ok.replace('>Hecho<','>Listo<')+see+'</div></div>'}
 const sl=Number(it.k[1]);
 if(pick)return h+'<div class="opts">'+RC[sl].map(([id])=>{const r=REC[id];return'<button class="opt" data-opt="'+id+'" aria-pressed="'+(it.r===r)+'"><span>'+esc(r.n)+'<small>'+r0(r.m.k)+' kcal · '+r0(r.m.p)+' g de proteína</small></span>'+(it.r===r?IC.ok:'')+'</button>'}).join('')+'</div><button class="btn ghost full" data-pick="0">Volver</button></div>';
 if(!it.r)return h+'<p class="sub">Todavía no eliges qué comer.</p><div class="acts">'+(weekFull(monday(view))?'<button class="btn full lvbig" data-pick="1">Elegir</button>':'<button class="btn full lvbig" id="fillWk">Armar el menú de la semana</button><button class="btn ghost full" data-pick="1">Elegir solo esta comida</button>')+(it.on||it.x?undo:'')+'</div></div>';
@@ -101,6 +118,10 @@ if(back){const op=document.querySelector('details.man');if(!(op&&op.open)&&!pick
 if(view===today()&&!sel&&!pick)renderNow()}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')freshen(true)});
 setInterval(()=>{if(document.visibilityState==='visible')freshen()},60000);
+// Marca una tarea de la noche; con la última, el día siguiente queda listo.
+function setTask(row,on){const s=view,d=get(s);d.listo=d.listo||{};if(on)d.listo[row.dataset.lk]=true;else delete d.listo[row.dataset.lk];
+row.setAttribute('aria-pressed',on);buzz(10);saveDay(s);
+if(on&&nextTasks(s).every(([k])=>d.listo[k]))setTimeout(()=>{if(view===s&&!d.q.next&&nextTasks(s).every(([k])=>d.listo[k]))setItem('next','on')},350)}
 // Marca una misión sin volver a dibujar la pantalla, para que se vea el cambio de la casilla.
 function setQ(row,on){get(view).q[row.dataset.q]=on;row.setAttribute('aria-pressed',on);buzz(10);saveDay(view);renderCount()}
 
@@ -122,7 +143,7 @@ else if(s.row.classList.contains('drag')){const x=Math.max(0,Math.min(72,s.dx)),
 s.row.classList.toggle('ready',ready);s.row.style.setProperty('--dx',x+'px')}});
 $('v-hoy').addEventListener('pointerup',ev=>{const s=sw;if(!s||ev.pointerId!==s.id)return;sw=null;if(!s.on)return;setTimeout(()=>{noTap=false},400);
 const done=s.row&&s.row.classList.contains('ready');swReset(s);
-if(done){if(s.row.dataset.k)setItem(s.row.dataset.k,'on');else setQ(s.row,true)}else if(!s.row&&Math.abs(s.dx)>=SW_DAY){buzz(8);go(addD(view,s.dx<0?1:-1))}});
+if(done){if(s.row.dataset.k)setItem(s.row.dataset.k,'on');else if(s.row.dataset.lk)setTask(s.row,true);else setQ(s.row,true)}else if(!s.row&&Math.abs(s.dx)>=SW_DAY){buzz(8);go(addD(view,s.dx<0?1:-1))}});
 $('v-hoy').addEventListener('pointercancel',ev=>{const s=sw;if(!s||ev.pointerId!==s.id)return;sw=null;noTap=false;swReset(s)});
 // Un gesto no debe activar también el botón que quedó debajo del dedo.
 $('v-hoy').addEventListener('click',ev=>{if(noTap&&ev.detail){noTap=false;ev.preventDefault();ev.stopImmediatePropagation()}},true);
@@ -132,6 +153,7 @@ if(t.id==='prev')return go(addD(view,-1));if(t.id==='next')return go(addD(view,1
 if(t.id==='goToday')return go(today());if(t.dataset.day)return go(t.dataset.day);
 if(t.id==='startLive')return openLive(view);
 if(t.dataset.q)return setQ(t,!d.q[t.dataset.q]);
+if(t.dataset.lk)return setTask(t,t.getAttribute('aria-pressed')!=='true');
 if(t.dataset.mark)return setItem(t.dataset.mark,'on');
 if(t.dataset.otro)return setItem(t.dataset.otro,'x');
 if(t.dataset.undo){const k=t.dataset.undo;setItem(k,'');sel=k;return renderNow()}
@@ -139,8 +161,8 @@ if(t.dataset.tg)return setItem(t.dataset.tg,t.getAttribute('aria-pressed')==='tr
 if(t.dataset.sel){sel=t.dataset.sel;pick=false;renderNow();return scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 if(t.dataset.pick){const it=nowItem();pick=t.dataset.pick==='1';if(it)sel=it.k;return renderNow()}
 if(t.dataset.opt){const it=nowItem(),w=mww(monday(view));w.d[(parse(view).getDay()+6)%7][Number(it.k[1])]=t.dataset.opt;saveMenu();pick=false;sel=it.k;renderToday();return renderKitchen()}
-if(t.id==='fillWk'){fillWeek(monday(view));saveMenu();renderToday();renderKitchen();return toast('Menú de la semana listo')}
-if(t.dataset.klist){const sh=t.dataset.klist==='shop';kW=sh?addD(view,1):monday(view);kD=sh?0:3;kScope=sh?'a':'b';kMode=sh?'buy':'cook';renderKitchen();tab('cocina');return $('kList').scrollIntoView()}
+if(t.id==='fillWk'||t.dataset.fill){fillWeek(t.dataset.fill||monday(view));saveMenu();renderToday();renderKitchen();return toast('Menú de la semana listo')}
+if(t.dataset.klist){const sh=t.dataset.klist==='shop';kW=sh?addD(view,1):monday(view);kD=sh?0:3;kScope=sh?'all':'b';kMode=sh?'buy':'cook';renderKitchen();tab('cocina');return $('kList').scrollIntoView()}
 if(t.dataset.train||t.dataset.alt)sel='train';
 if(t.dataset.train){const v=t.dataset.train;d.q.train=d.q.train===v?null:v}
 else if(t.dataset.alt)d.alt[t.dataset.alt]=!d.alt[t.dataset.alt];

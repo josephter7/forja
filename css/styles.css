@@ -111,6 +111,7 @@ h3+.mrow{margin-top:8px}
 .acts .lvbig{font-size:16px}
 .acts .grid2{gap:8px}
 .acts .btn.ghost{padding:0 8px}
+.tasks{margin-top:8px}
 .done.alt{color:var(--mu)}
 .opts{margin:8px 0 12px}
 .opt{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;border:0;background:none;padding:6px 0;text-align:left;font-size:16px;line-height:1.3}

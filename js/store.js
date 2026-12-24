@@ -1,12 +1,13 @@
 // Datos guardados en el dispositivo (localStorage). Todo vive en una sola clave.
 // days['AAAA-MM-DD'] = {
-//   q: {prot:[4 bool, comida hecha], snack, steps, sleep, train:'full'|'short'|null, prep, shop, review},   (plan: versión anterior)
+//   q: {prot:[4 bool, comida hecha], snack, steps, sleep, train:'full'|'short'|null, prep, shop, review, next (dejó listo el día siguiente)},   (plan: versión anterior)
 //   otro: [4 bool, comió otra cosa en vez de lo planeado],
+//   listo: {tarea: true}   lo que ya preparó para el día siguiente,
 //   w: peso, waist: cintura,
 //   lifts: {clave: {kg, reps, pr}}   mejor serie del día por ejercicio (clave o clave~alt),
 //   sets: {clave: [{kg, reps}]}      todas las series del modo en vivo,
 //   done: [índices de pasos hechos en el modo en vivo], alt: {clave: true si usa la alternativa}, ts }
-// cfg = {start: lunes de la semana 1, rest, trs (segundos de descanso), menu: {lunes: {d:[7][5 recetas], chk:{}}}, hrs: {m:[4 horas de comida], g: hora de entrenar}, ts}
+// cfg = {start: lunes de la semana 1, rest, trs (segundos de descanso), menu: {lunes: {d:[7][5 recetas], chk:{}}}, hrs: {m:[4 horas de comida], g: hora de entrenar, n: hora de dejar listo el día siguiente}, ts}
 // inv: datos de la versión anterior con juego; se conservan sin usarlos.
 const K='forja-heroe-v1';
 let days={},cfg={},inv={},view=today(),saveT=null;

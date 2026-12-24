@@ -1,6 +1,6 @@
 // Modo sin conexión. Al cambiar cualquier archivo de la app, sube el número de CACHE
 // para que los teléfonos descarguen la versión nueva.
-const CACHE = 'forja-v16';
+const CACHE = 'forja-v17';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/styles.css',
   'js/util.js', 'js/data.js', 'js/store.js', 'js/foods.js', 'js/moves.js', 'js/live.js', 'js/today.js', 'js/kitchen.js', 'js/progress.js', 'js/settings.js', 'js/app.js',

@@ -27,6 +27,8 @@ const isTrain=s=>!!W[parse(s).getDay()]&&(s>=startDate()||trained(s)||!!(days[s]
 // Horario del día: desayuno, almuerzo, merienda y cena; y hora de entrenar (o de cocinar y comprar).
 const HRS=['07:30','12:30','16:30','20:00'],GYM='18:00';
 const mealH=i=>cfg.hrs&&cfg.hrs.m&&cfg.hrs.m[i]||HRS[i],gymH=()=>cfg.hrs&&cfg.hrs.g||GYM;
+// Hora de dejar listo el día siguiente (siempre por la tarde o la noche).
+const nextH=()=>cfg.hrs&&cfg.hrs.n||'21:00';
 // Número de semana desde el inicio (0, 1, 2…), para rotar el menú.
 const weekIdx=m=>Math.max(0,Math.floor(diff(startDate(),m)/7));
 

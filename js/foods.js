@@ -56,5 +56,8 @@ const RC=[
 const TGT={k:2300,p:180,c:240,f:70};
 function macOf(items){const o={k:0,p:0,c:0,f:0};items.forEach(([id,g])=>{const x=FD[id];o.k+=x.k*g/100;o.p+=x.p*g/100;o.c+=x.c*g/100;o.f+=x.f*g/100});return o}
 const REC={};RC.forEach((list,sl)=>list.forEach(([id,n,it])=>{REC[id]={id,n,it,sl,m:macOf(it)}}));
+// Qué se adelanta la noche anterior en desayunos y meriendas. Los almuerzos se sirven o se cocinan completos.
+const NIGHT={d1:'Forma las arepas y guárdalas en la nevera',d2:'Deja la avena remojando con el yogur',d3:'Lava y corta la fruta',d4:'Forma las arepas y guárdalas en la nevera',d5:'Forma las arepas y pica los vegetales',
+m1:'Sirve el yogur en un envase',m2:'Mide la proteína y la avena',m3:'Arma el sándwich',m4:'Sirve el yogur y la fruta en un envase'};
 const half=n=>{const w=Math.floor(n),r=n-w;return Math.abs(r-.5)<.01?(w?w+' ½':'½'):fmt(n)};
 const ingTxt=([id,g])=>{const x=FD[id];if(x.u&&x.un){const n=g/x.u;return half(n)+' '+(n<=1?x.un[0]:x.un[1])}return Math.round(g)+' g de '+x.s};
