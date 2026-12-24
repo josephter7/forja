@@ -14,7 +14,7 @@ El usuario habla español: la interfaz, los textos y los comentarios del código
   4. `js/foods.js`: alimentos, recetas y metas de calorías y macros de la cocina.
   5. `js/moves.js`: ficha de cada ejercicio (dibujo SVG hecho con poses, claves de técnica y últimas marcas).
   6. `js/live.js`: modo de entrenamiento en vivo (serie por serie, cronómetro de descanso).
-  7. `js/today.js`: pestaña Hoy.
+  7. `js/today.js`: pestaña Hoy, el planificador del día (lo que toca ahora, el día por horas y los hábitos).
   8. `js/kitchen.js`: pestaña Cocina (menú semanal, lista del súper, qué cocinar).
   9. `js/progress.js`: pestaña Progreso (gráficas SVG hechas a mano y récords).
   10. `js/settings.js`: pestaña Ajustes (inicio del plan, descansos, respaldo).

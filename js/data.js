@@ -16,11 +16,17 @@ const DN=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 const MN=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 
 // Semana del plan (1–9, luego se repite de la 3 a la 9) a partir de la fecha de inicio.
-const startDate=()=>cfg.start||monday(firstActive()||today());
+// PLAN0: lunes en que empieza el plan si no se eligió otra fecha en Ajustes.
+const PLAN0='2027-01-04';
+const startDate=()=>cfg.start||PLAN0;
 const progWeek=s=>{let w=Math.floor(diff(startDate(),s)/7)+1;if(w<1)w=1;return w<=9?w:((w-10)%7)+3};
 // plan(semana) -> [vueltas por circuito A-D, repeticiones en reserva]
 const plan=w=>w<=2?[[2,2,2,1],'3–4']:w<=4?[[3,3,2,2],'2']:w<=8?[[3,3,3,2],'1–2']:[[2,2,1,1],'3–4, descarga'];
-const isTrain=s=>!!W[parse(s).getDay()];
+// Hay entrenamiento ese día. Antes del inicio del plan solo cuenta si ya se había registrado algo.
+const isTrain=s=>!!W[parse(s).getDay()]&&(s>=startDate()||trained(s)||!!(days[s]&&days[s].done||[]).length);
+// Horario del día: desayuno, almuerzo, merienda y cena; y hora de entrenar (o de cocinar y comprar).
+const HRS=['07:30','12:30','16:30','20:00'],GYM='18:00';
+const mealH=i=>cfg.hrs&&cfg.hrs.m&&cfg.hrs.m[i]||HRS[i],gymH=()=>cfg.hrs&&cfg.hrs.g||GYM;
 // Número de semana desde el inicio (0, 1, 2…), para rotar el menú.
 const weekIdx=m=>Math.max(0,Math.floor(diff(startDate(),m)/7));
 

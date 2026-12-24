@@ -1,11 +1,12 @@
 // Datos guardados en el dispositivo (localStorage). Todo vive en una sola clave.
 // days['AAAA-MM-DD'] = {
-//   q: {prot:[4 bool], plan, steps, sleep, train:'full'|'short'|null, prep, shop, review},
+//   q: {prot:[4 bool, comida hecha], snack, steps, sleep, train:'full'|'short'|null, prep, shop, review},   (plan: versión anterior)
+//   otro: [4 bool, comió otra cosa en vez de lo planeado],
 //   w: peso, waist: cintura,
 //   lifts: {clave: {kg, reps, pr}}   mejor serie del día por ejercicio (clave o clave~alt),
 //   sets: {clave: [{kg, reps}]}      todas las series del modo en vivo,
 //   done: [índices de pasos hechos en el modo en vivo], alt: {clave: true si usa la alternativa}, ts }
-// cfg = {start: lunes de la semana 1, rest, trs (segundos de descanso), menu: {lunes: {d:[7][5 recetas], chk:{}}}, ts}
+// cfg = {start: lunes de la semana 1, rest, trs (segundos de descanso), menu: {lunes: {d:[7][5 recetas], chk:{}}}, hrs: {m:[4 horas de comida], g: hora de entrenar}, ts}
 // inv: datos de la versión anterior con juego; se conservan sin usarlos.
 const K='forja-heroe-v1';
 let days={},cfg={},inv={},view=today(),saveT=null;
@@ -17,6 +18,4 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 const get=s=>{if(!days[s])days[s]={};const d=days[s];d.q=d.q||{};d.q.prot=d.q.prot||[false,false,false,false];d.lifts=d.lifts||{};d.alt=d.alt||{};return d};
 const saveDay=s=>{get(s).ts=Date.now();persist()};
 const saveCfg=()=>{cfg.ts=Date.now();persist()};
-const firstActive=()=>Object.keys(days).filter(s=>days[s]&&days[s].ts).sort()[0];
 const trained=s=>!!(days[s]&&days[s].q&&days[s].q.train);
-const protN=d=>(d&&d.q&&d.q.prot||[]).filter(Boolean).length;
